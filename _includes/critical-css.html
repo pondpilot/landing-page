@@ -76,6 +76,10 @@
 .skip-link:focus { top: var(--space-4); color: var(--white); outline: 2px solid var(--white); outline-offset: 2px; }
 body { font-family: var(--font-body); color: var(--slate-900); background-color: var(--slate-50); line-height: 1.6; -webkit-font-smoothing: antialiased; -moz-osx-font-smoothing: grayscale; }
 h1, h2, h3, h4, h5, h6 { font-family: var(--font-display); font-weight: 700; line-height: 1.2; letter-spacing: -0.02em; }
+/* Line breaks: balanced headings, no one-word last lines in running text. The longhand
+   text-wrap-style leaves any white-space: nowrap rule in force. Same rules in styles.css. */
+h1, h2, h3, h4, h5, h6 { text-wrap-style: balance; }
+p, li, dd, figcaption, blockquote, td, th { text-wrap-style: pretty; }
 code, pre, .sql-code { font-family: var(--font-mono); }
 a { text-decoration: none; color: var(--primary); transition: var(--transition); }
 a:hover { color: var(--primary-dark); }
