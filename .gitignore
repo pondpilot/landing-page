@@ -25,3 +25,6 @@ npm-debug.log
 
 # Worktrees
 .worktrees/
+
+# Lighthouse CI reports (Site checks workflow)
+.lighthouseci/

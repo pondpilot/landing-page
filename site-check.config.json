@@ -1,0 +1,7 @@
+{
+  "_comment": "Config for scripts/site-check.mjs (reference: the header comment of that file). The site is built by the GitHub Pages Jekyll build into _site.",
+  "site": "https://pondpilot.io",
+  "dir": "_site",
+  "_twins": "No Markdown twins: /pricing.md is the only .md the site serves, and llms.txt links it, so the agent/llms rule already fails if it goes missing.",
+  "twins": "none"
+}

@@ -1,0 +1,87 @@
+# Site checks: builds the site the way GitHub Pages does, then checks the build output
+# (scripts/site-check.mjs, configured by site-check.config.json) and runs Lighthouse on a
+# few pages (lighthouserc.json). Runs on pull requests only and never deploys: production
+# is still built and published by the GitHub Pages legacy build from main.
+name: Site checks
+
+on:
+  pull_request:
+  workflow_dispatch:
+
+concurrency:
+  group: site-checks-${{ github.ref }}
+  cancel-in-progress: true
+
+permissions:
+  contents: read
+
+jobs:
+  site-checks:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+
+      # The same builder GitHub Pages uses for this repo (github-pages gem, Jekyll 3.10,
+      # JEKYLL_ENV=production). It only writes ./_site; it does not deploy.
+      - name: Build
+        id: build
+        uses: actions/jekyll-build-pages@v1
+        with:
+          source: ./
+          destination: ./_site
+
+      # Node runs only the checker and Lighthouse. @lhci/cli 0.16.x needs Node >= 22.19.
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+
+      - name: Site check
+        run: node scripts/site-check.mjs
+
+      # Advisory: Lighthouse never fails the job. Reports stay on the runner and in
+      # the workflow artifact; nothing is uploaded to any third-party storage.
+      - name: Lighthouse
+        if: always() && steps.build.outcome == 'success'
+        continue-on-error: true
+        run: npx -y @lhci/cli@0.16.1 autorun --config=lighthouserc.json
+
+      - name: Upload Lighthouse reports
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: lighthouse-reports
+          path: .lighthouseci/
+          retention-days: 14
+          if-no-files-found: ignore
+
+      - name: Lighthouse summary
+        if: always()
+        run: |
+          node <<'EOF'
+          const fs = require('node:fs');
+          const file = '.lighthouseci/manifest.json';
+          const out = process.env.GITHUB_STEP_SUMMARY;
+          if (!fs.existsSync(file)) {
+            fs.appendFileSync(out, '\n### Lighthouse\n\nNo results (Lighthouse did not run or failed early).\n');
+            process.exit(0);
+          }
+          const runs = JSON.parse(fs.readFileSync(file, 'utf8')).filter((run) => run.isRepresentativeRun);
+          const categories = [...new Set(runs.flatMap((run) => Object.keys(run.summary || {})))];
+          const score = (value) => (typeof value === 'number' ? String(Math.round(value * 100)) : 'n/a');
+          const lines = [
+            '',
+            '### Lighthouse (mobile, 1 run, advisory)',
+            '',
+            `| Page | ${categories.join(' | ')} |`,
+            `| --- |${categories.map(() => ' ---: |').join('')}`,
+            ...runs.map((run) => {
+              const page = run.url.replace(/^https?:\/\/localhost(:\d+)?/, '') || '/';
+              return `| ${page} | ${categories.map((c) => score(run.summary[c])).join(' | ')} |`;
+            }),
+            '',
+            'Full reports: the `lighthouse-reports` artifact of this run.',
+            '',
+          ];
+          fs.appendFileSync(out, lines.join('\n'));
+          EOF

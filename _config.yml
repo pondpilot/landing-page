@@ -43,3 +43,6 @@ exclude:
   - scripts
   - .gitignore
   - .jekyll-cache
+  # CI config for the Site checks workflow, not site content
+  - site-check.config.json
+  - lighthouserc.json
