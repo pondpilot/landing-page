@@ -22,6 +22,9 @@ How it works:
   space. The word is bound across an inline tag too ("the <a>App</a>").
 - A word is not bound to a URL or to a token longer than nb_max (30) characters,
   so a no-break chain cannot overflow a narrow column.
+- In the same text, the hyphen in a short list of compound terms (nb_terms:
+  self-host, client-side, open-source, ...) becomes a non-breaking hyphen
+  (U+2011), so "self- / host" cannot split. URLs, code and slugs keep theirs.
 - A text run with nothing to bind is copied byte for byte. A run that does
   change has its whitespace collapsed to single spaces, which renders the same
   outside pre/code.
@@ -32,6 +35,12 @@ How it works:
 {%- assign nb_inline = "a,strong,em,b,span,abbr,mark,code,kbd,samp" | split: "," -%}
 {%- assign nb_quotes = '(,“,‘,"' | split: "," -%}
 {%- assign nb_max = 30 -%}
+{%- comment -%} Compound terms whose hyphen must not break ("self- / host"). Only in text,
+  whole word, case-insensitive; the ASCII hyphen becomes U+2011 (nb_h, invisible-looking
+  but a literal non-breaking hyphen). {%- endcomment -%}
+{%- assign nb_terms = "self-host,self-hosted,self-hosting,client-side,server-side,open-source,column-level,table-level,read-only,no-signup,in-browser,browser-based,real-time,drag-and-drop" | split: "," -%}
+{%- assign nb_trail = '.|,|;|:|!|?|)|”|’|"' | split: "|" -%}
+{%- assign nb_h = "‑" -%}
 {%- assign nb_sp = " " -%}
 {%- assign nb_nb = "&nbsp;" -%}
 {%- comment -%} nb_u holds one literal U+00A0 (invisible here). Words that the source
@@ -78,7 +87,32 @@ How it works:
 {%- capture nb_out -%}
 {%- if nb_l.size != nb_text.size -%}{{ nb_sp }}{%- endif -%}
 {%- for nb_p in nb_pieces -%}
-{{ nb_p }}
+{%- assign nb_q = nb_p -%}
+{%- if nb_p contains "-" -%}
+{%- comment -%} Non-breaking hyphen in a listed term: the piece's first or last word, stripped of
+  quotes, brackets and punctuation, must be a term, and the piece must hold no other hyphen. {%- endcomment -%}
+{%- assign nb_parts = nb_p | replace: nb_nb, nb_u | split: nb_u -%}
+{%- assign nb_hit = "" -%}
+{%- for nb_part in nb_parts -%}
+{%- unless forloop.first or forloop.last -%}{%- continue -%}{%- endunless -%}
+{%- assign nb_t = nb_part | downcase -%}
+{%- assign nb_c = nb_t | slice: 0 -%}
+{%- if nb_quotes contains nb_c -%}{%- assign nb_t = nb_t | slice: 1, nb_t.size -%}{%- endif -%}
+{%- assign nb_c = nb_t | slice: -1 -%}
+{%- if nb_trail contains nb_c -%}{%- assign nb_n = nb_t.size | minus: 1 -%}{%- assign nb_t = nb_t | slice: 0, nb_n -%}{%- endif -%}
+{%- assign nb_c = nb_t | slice: -1 -%}
+{%- if nb_trail contains nb_c -%}{%- assign nb_n = nb_t.size | minus: 1 -%}{%- assign nb_t = nb_t | slice: 0, nb_n -%}{%- endif -%}
+{%- if nb_terms contains nb_t -%}{%- assign nb_hit = nb_t -%}{%- endif -%}
+{%- endfor -%}
+{%- if nb_hit != "" -%}
+{%- assign nb_h1 = nb_p | remove: "-" -%}
+{%- assign nb_h2 = nb_hit | remove: "-" -%}
+{%- assign nb_hp = nb_p.size | minus: nb_h1.size -%}
+{%- assign nb_ht = nb_hit.size | minus: nb_h2.size -%}
+{%- if nb_hp == nb_ht -%}{%- assign nb_q = nb_p | replace: "-", nb_h -%}{%- assign nb_changed = true -%}{%- endif -%}
+{%- endif -%}
+{%- endif -%}
+{{ nb_q }}
 {%- assign nb_w = nb_p | replace: nb_nb, nb_u | split: nb_u | last | downcase -%}
 {%- assign nb_c = nb_w | slice: 0 -%}
 {%- if nb_quotes contains nb_c -%}{%- assign nb_w = nb_w | slice: 1, nb_w.size -%}{%- endif -%}
