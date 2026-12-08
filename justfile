@@ -108,6 +108,10 @@ build:
     @docker run --rm -v $(pwd):/site bretfisher/jekyll-serve bundle exec jekyll build
     @just minify
 
+# Check the built site (_site): links, meta tags, llms.txt, sitemap. CI runs this on every PR.
+check-site:
+    @node scripts/site-check.mjs
+
 # Clean the site build
 clean:
     @echo "Cleaning site build..."
