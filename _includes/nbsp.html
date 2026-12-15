@@ -1,0 +1,155 @@
+{%- comment -%}
+Keeps short function words ("the", "of", "and", ...) on the same line as the
+word after them, so no line of running text ends on one. Usage:
+  {% include nbsp.html html=rendered_html %}
+
+GitHub Pages' classic build allows no custom plugins, so this runs in Liquid on
+the rendered HTML at build time. Nothing changes after load, so there is no
+layout shift.
+
+How it works:
+- The HTML is split at every "<". Each piece is one tag (up to the first ">")
+  plus the text that follows it. Tags are copied unchanged, so attributes
+  (href, alt, title, content, data-*) are never touched.
+- Everything inside script, style, pre, code, kbd, samp, textarea, svg and
+  HTML comments is copied unchanged. Code, commands and JSON-LD stay
+  byte-identical.
+- Text is changed only inside running-text elements (nb_blocks): p, li, dd,
+  figcaption, blockquote, h1-h6, td, th. Buttons, nav labels and other
+  short UI text outside them are left alone.
+- In that text, the space after a listed word (nb_words, case-insensitive,
+  whole words; a leading "(" or opening quote is allowed) becomes a no-break
+  space. The word is bound across an inline tag too ("the <a>App</a>").
+- A word is not bound to a URL or to a token longer than nb_max (30) characters,
+  so a no-break chain cannot overflow a narrow column.
+- In the same text, the hyphen in a short list of compound terms (nb_terms:
+  self-host, client-side, open-source, ...) becomes a non-breaking hyphen
+  (U+2011), so "self- / host" cannot split. URLs, code and slugs keep theirs.
+- A text run with nothing to bind is copied byte for byte. A run that does
+  change has its whitespace collapsed to single spaces, which renders the same
+  outside pre/code.
+{%- endcomment -%}
+{%- assign nb_words = "a,an,the,to,of,in,on,at,by,for,from,with,and,or,but,if,as,is,no,not,via,vs,vs." | split: "," -%}
+{%- assign nb_raw = "script,style,pre,code,kbd,samp,textarea,svg" | split: "," -%}
+{%- assign nb_blocks = "p,li,dd,figcaption,blockquote,h1,h2,h3,h4,h5,h6,td,th" | split: "," -%}
+{%- assign nb_inline = "a,strong,em,b,span,abbr,mark,code,kbd,samp" | split: "," -%}
+{%- assign nb_quotes = '(,“,‘,"' | split: "," -%}
+{%- assign nb_max = 30 -%}
+{%- comment -%} Compound terms whose hyphen must not break ("self- / host"). Only in text,
+  whole word, case-insensitive; the ASCII hyphen becomes U+2011 (nb_h, invisible-looking
+  but a literal non-breaking hyphen). {%- endcomment -%}
+{%- assign nb_terms = "self-host,self-hosted,self-hosting,client-side,server-side,open-source,column-level,table-level,read-only,no-signup,in-browser,browser-based,real-time,drag-and-drop" | split: "," -%}
+{%- assign nb_trail = '.|,|;|:|!|?|)|”|’|"' | split: "|" -%}
+{%- assign nb_h = "‑" -%}
+{%- assign nb_sp = " " -%}
+{%- assign nb_nb = "&nbsp;" -%}
+{%- comment -%} nb_u holds one literal U+00A0 (invisible here). Words that the source
+  already joins with U+00A0 or &nbsp; are checked by their last word, so a hand-bound
+  "and&nbsp;no accounts" still binds "no". {%- endcomment -%}
+{%- assign nb_u = " " -%}
+{%- assign nb_skip = "" -%}
+{%- assign nb_depth = 0 -%}
+{%- assign nb_tokens = include.html | split: "<" -%}
+{%- for nb_tok in nb_tokens -%}
+{%- if forloop.first -%}{{ nb_tok }}{%- continue -%}{%- endif -%}
+{%- comment -%} HTML comments: copy until "-->" {%- endcomment -%}
+{%- if nb_skip == "!--" -%}<{{ nb_tok }}{%- if nb_tok contains "-->" -%}{%- assign nb_skip = "" -%}{%- endif -%}{%- continue -%}{%- endif -%}
+{%- assign nb_head = nb_tok | slice: 0, 3 -%}
+{%- if nb_head == "!--" and nb_skip == "" -%}<{{ nb_tok }}{%- unless nb_tok contains "-->" -%}{%- assign nb_skip = "!--" -%}{%- endunless -%}{%- continue -%}{%- endif -%}
+{%- comment -%} A "<" that opens no tag (only possible inside raw elements) {%- endcomment -%}
+{%- unless nb_tok contains ">" -%}<{{ nb_tok }}{%- continue -%}{%- endunless -%}
+{%- assign nb_tag = nb_tok | split: ">" | first -%}
+{%- assign nb_name = nb_tag | split: " " | first | downcase -%}
+{%- assign nb_first = nb_name | slice: 0 -%}
+{%- assign nb_close = false -%}
+{%- if nb_first == "/" -%}{%- assign nb_close = true -%}{%- endif -%}
+{%- assign nb_name = nb_name | remove: "/" -%}
+{%- comment -%} Inside a raw element: copy everything until its closing tag {%- endcomment -%}
+{%- if nb_skip != "" -%}
+{%- if nb_close and nb_name == nb_skip -%}{%- assign nb_skip = "" -%}{%- else -%}<{{ nb_tok }}{%- continue -%}{%- endif -%}
+{%- elsif nb_raw contains nb_name -%}
+{%- assign nb_last = nb_tag | slice: -1 -%}
+{%- unless nb_close or nb_last == "/" -%}{%- assign nb_skip = nb_name -%}<{{ nb_tok }}{%- continue -%}{%- endunless -%}
+{%- endif -%}
+{%- if nb_blocks contains nb_name -%}
+{%- if nb_close -%}{%- assign nb_depth = nb_depth | minus: 1 | at_least: 0 -%}{%- else -%}{%- assign nb_depth = nb_depth | plus: 1 -%}{%- endif -%}
+{%- endif -%}
+{%- assign nb_at = nb_tag | size | plus: 1 -%}
+{%- assign nb_text = nb_tok | slice: nb_at, nb_tok.size -%}
+<{{ nb_tag }}>
+{%- assign nb_trimmed = nb_text | strip -%}
+{%- if nb_depth == 0 or nb_trimmed == "" -%}{{ nb_text }}{%- continue -%}{%- endif -%}
+{%- comment -%} Running text: rebuild it word by word {%- endcomment -%}
+{%- assign nb_pieces = nb_text | split: " " -%}
+{%- assign nb_l = nb_text | lstrip -%}
+{%- assign nb_r = nb_text | rstrip -%}
+{%- assign nb_changed = false -%}
+{%- capture nb_out -%}
+{%- if nb_l.size != nb_text.size -%}{{ nb_sp }}{%- endif -%}
+{%- for nb_p in nb_pieces -%}
+{%- assign nb_q = nb_p -%}
+{%- if nb_p contains "-" -%}
+{%- comment -%} Non-breaking hyphen in a listed term: the piece's first or last word, stripped of
+  quotes, brackets and punctuation, must be a term, and the piece must hold no other hyphen. {%- endcomment -%}
+{%- assign nb_parts = nb_p | replace: nb_nb, nb_u | split: nb_u -%}
+{%- assign nb_hit = "" -%}
+{%- for nb_part in nb_parts -%}
+{%- unless forloop.first or forloop.last -%}{%- continue -%}{%- endunless -%}
+{%- assign nb_t = nb_part | downcase -%}
+{%- assign nb_c = nb_t | slice: 0 -%}
+{%- if nb_quotes contains nb_c -%}{%- assign nb_t = nb_t | slice: 1, nb_t.size -%}{%- endif -%}
+{%- assign nb_c = nb_t | slice: -1 -%}
+{%- if nb_trail contains nb_c -%}{%- assign nb_n = nb_t.size | minus: 1 -%}{%- assign nb_t = nb_t | slice: 0, nb_n -%}{%- endif -%}
+{%- assign nb_c = nb_t | slice: -1 -%}
+{%- if nb_trail contains nb_c -%}{%- assign nb_n = nb_t.size | minus: 1 -%}{%- assign nb_t = nb_t | slice: 0, nb_n -%}{%- endif -%}
+{%- if nb_terms contains nb_t -%}{%- assign nb_hit = nb_t -%}{%- endif -%}
+{%- endfor -%}
+{%- if nb_hit != "" -%}
+{%- assign nb_h1 = nb_p | remove: "-" -%}
+{%- assign nb_h2 = nb_hit | remove: "-" -%}
+{%- assign nb_hp = nb_p.size | minus: nb_h1.size -%}
+{%- assign nb_ht = nb_hit.size | minus: nb_h2.size -%}
+{%- if nb_hp == nb_ht -%}{%- assign nb_q = nb_p | replace: "-", nb_h -%}{%- assign nb_changed = true -%}{%- endif -%}
+{%- endif -%}
+{%- endif -%}
+{{ nb_q }}
+{%- assign nb_w = nb_p | replace: nb_nb, nb_u | split: nb_u | last | downcase -%}
+{%- assign nb_c = nb_w | slice: 0 -%}
+{%- if nb_quotes contains nb_c -%}{%- assign nb_w = nb_w | slice: 1, nb_w.size -%}{%- endif -%}
+{%- assign nb_bind = false -%}
+{%- if nb_words contains nb_w -%}
+{%- if forloop.last -%}
+{%- comment -%} Last word: bind across a following inline tag ("the <a>App</a>") {%- endcomment -%}
+{%- if nb_r.size != nb_text.size -%}
+{%- assign nb_next = nb_tokens[forloop.parentloop.index] -%}
+{%- assign nb_nname = nb_next | split: ">" | first | split: " " | first | downcase -%}
+{%- if nb_inline contains nb_nname -%}
+{%- assign nb_ntag = nb_next | split: ">" | first -%}
+{%- assign nb_nat = nb_ntag | size | plus: 1 -%}
+{%- assign nb_nword = nb_next | slice: nb_nat, nb_next.size | split: " " | first -%}
+{%- comment -%} An inline tag that opens with another one ("<a><code>x"): read the inner one's word {%- endcomment -%}
+{%- unless nb_nword -%}
+{%- assign nb_i = forloop.parentloop.index | plus: 1 -%}
+{%- assign nb_next = nb_tokens[nb_i] -%}
+{%- assign nb_nname = nb_next | split: ">" | first | split: " " | first | downcase -%}
+{%- if nb_inline contains nb_nname -%}
+{%- assign nb_ntag = nb_next | split: ">" | first -%}
+{%- assign nb_nat = nb_ntag | size | plus: 1 -%}
+{%- assign nb_nword = nb_next | slice: nb_nat, nb_next.size | split: " " | first -%}
+{%- endif -%}
+{%- endunless -%}
+{%- if nb_nword and nb_nword.size <= nb_max -%}{%- unless nb_nword contains "://" -%}{%- assign nb_bind = true -%}{%- endunless -%}{%- endif -%}
+{%- endif -%}
+{%- endif -%}
+{%- else -%}
+{%- assign nb_nword = nb_pieces[forloop.index] -%}
+{%- if nb_nword.size <= nb_max -%}{%- unless nb_nword contains "://" -%}{%- assign nb_bind = true -%}{%- endunless -%}{%- endif -%}
+{%- endif -%}
+{%- endif -%}
+{%- if nb_bind -%}{{ nb_nb }}{%- assign nb_changed = true -%}
+{%- elsif forloop.last -%}{%- if nb_r.size != nb_text.size -%}{{ nb_sp }}{%- endif -%}
+{%- else -%}{{ nb_sp }}{%- endif -%}
+{%- endfor -%}
+{%- endcapture -%}
+{%- if nb_changed -%}{{ nb_out }}{%- else -%}{{ nb_text }}{%- endif -%}
+{%- endfor -%}
