@@ -54,6 +54,6 @@ Open [app.pondpilot.io](https://app.pondpilot.io) and convert your statistical d
 
 ## Related
 
-- [Open SAS Files in Browser](/formats/open-sas-files-in-browser/)
-- [Open Stata Files in Browser](/formats/open-stata-files-in-browser/)
+- [Free SAS File Viewer](/formats/sas-file-viewer-free/)
+- [Stata to CSV Converter](/formats/stata-to-csv-converter/)
 - [Open SPSS Files in Browser](/formats/open-spss-files-in-browser/)

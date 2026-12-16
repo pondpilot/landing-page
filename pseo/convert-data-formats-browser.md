@@ -52,5 +52,5 @@ Open [app.pondpilot.io](https://app.pondpilot.io) and convert your first file.
 ## Related
 
 - [Statistical Data Format Converter](/formats/statistical-data-format-converter/)
-- [Open SAS Files in Browser](/formats/open-sas-files-in-browser/)
+- [Free SAS File Viewer](/formats/sas-file-viewer-free/)
 - [Excel to Parquet Converter](/formats/excel-to-parquet-converter/)

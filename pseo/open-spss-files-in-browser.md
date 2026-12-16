@@ -67,7 +67,7 @@ Visit [app.pondpilot.io](https://app.pondpilot.io) and open your `.sav` file.
 
 ## Related
 
-- [Open SAS Files in Browser](/formats/open-sas-files-in-browser/)
+- [Free SAS File Viewer](/formats/sas-file-viewer-free/)
 - [SPSS to CSV Converter](/formats/spss-to-csv-converter/)
 - [Statistical Data Format Converter](/formats/statistical-data-format-converter/)
 

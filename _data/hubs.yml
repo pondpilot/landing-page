@@ -32,9 +32,6 @@ hubs:
           - url: /formats/stata-to-csv-converter/
             label: "Convert Stata .dta to\_CSV"
             text: "Convert a\_Stata .dta file to\_CSV or\_Excel without\_a\_Stata license."
-          - url: /formats/open-stata-files-in-browser/
-            label: "Open Stata .dta files"
-            text: "View a\_Stata .dta file and\_query it with\_SQL when you don't have Stata."
           - url: /formats/open-spss-files-in-browser/
             label: "Open SPSS .sav files"
             text: "Open a\_.sav file online, browse its\_rows and\_query it with\_SQL."
@@ -43,10 +40,7 @@ hubs:
             text: "Convert an\_SPSS .sav file to\_CSV in\_the\_browser."
           - url: /formats/sas-file-viewer-free/
             label: "Free SAS file viewer"
-            text: "View a\_.sas7bdat file in\_a\_browser tab, with\_nothing to\_download."
-          - url: /formats/open-sas-files-in-browser/
-            label: "Open SAS files"
-            text: "Open a\_.sas7bdat file and\_query it with\_SQL, without\_a\_SAS license."
+            text: "View a\_.sas7bdat file in\_a\_browser tab and\_query it with\_SQL, with\_nothing to\_download."
           - url: /formats/sas-to-csv-converter/
             label: "Convert SAS to\_CSV"
             text: "Export a\_.sas7bdat file to\_CSV, and\_filter it with\_SQL first if\_you need only part of\_it."
