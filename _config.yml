@@ -26,6 +26,14 @@ plugins:
   - jekyll-feed
   - jekyll-seo-tag
   - jekyll-sitemap
+  # Retired pages keep their URL as a redirect stub (front matter redirect_to:).
+  # GitHub Pages cannot send a server-side 301, so the plugin writes a page with
+  # an instant meta refresh and a canonical link to the new URL.
+  - jekyll-redirect-from
+
+# Don't publish /redirects.json; the redirect stubs are enough.
+redirect_from:
+  json: false
 
 # Permalinks
 permalink: /blog/:year/:month/:day/:title/

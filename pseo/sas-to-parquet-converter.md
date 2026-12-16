@@ -57,5 +57,5 @@ Visit [app.pondpilot.io](https://app.pondpilot.io) and convert your first SAS fi
 ## Related
 
 - [SAS to CSV Converter](/formats/sas-to-csv-converter/)
-- [Open SAS Files in Browser](/formats/open-sas-files-in-browser/)
+- [Free SAS File Viewer](/formats/sas-file-viewer-free/)
 - [Excel to Parquet Converter](/formats/excel-to-parquet-converter/)

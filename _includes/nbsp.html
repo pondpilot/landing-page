@@ -38,7 +38,7 @@ How it works:
 {%- comment -%} Compound terms whose hyphen must not break ("self- / host"). Only in text,
   whole word, case-insensitive; the ASCII hyphen becomes U+2011 (nb_h, invisible-looking
   but a literal non-breaking hyphen). {%- endcomment -%}
-{%- assign nb_terms = "self-host,self-hosted,self-hosting,client-side,server-side,open-source,column-level,table-level,read-only,no-signup,in-browser,browser-based,real-time,drag-and-drop" | split: "," -%}
+{%- assign nb_terms = "self-host,self-hosted,self-hosting,client-side,server-side,open-source,column-level,table-level,read-only,no-signup,in-browser,browser-based,real-time,drag-and-drop,duckdb-read-stat" | split: "," -%}
 {%- assign nb_trail = '.|,|;|:|!|?|)|”|’|"' | split: "|" -%}
 {%- assign nb_h = "‑" -%}
 {%- assign nb_sp = " " -%}
