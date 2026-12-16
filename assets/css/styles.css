@@ -606,6 +606,21 @@ nav ul li {
     max-width: 600px;
 }
 
+/* Plain-words line between the hero H1 and its paragraph (/ and /app/): says what
+   the product does. Display face, darker than the paragraph, so it reads as a subhead. */
+.hero-content .hero-subline {
+    font-family: var(--font-display);
+    font-weight: 500;
+    line-height: 1.45;
+    color: var(--slate-800);
+    margin-bottom: var(--space-3);
+    text-wrap-style: balance;
+}
+
+.family-hero .hero-content .hero-subline {
+    max-width: none;
+}
+
 .hero-buttons {
     display: flex;
     gap: var(--space-4);
