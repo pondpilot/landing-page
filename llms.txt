@@ -49,4 +49,5 @@ All three tools run on DuckDB compiled to WebAssembly, so processing happens on 
 - [FlowScope repository](https://github.com/pondpilot/flowscope)
 - [PondPilot Widget repository](https://github.com/pondpilot/pondpilot-widget)
 - [LinkedIn](https://www.linkedin.com/company/pondpilot)
+- [YouTube](https://www.youtube.com/@PondPilot)
 - [Wikidata](https://www.wikidata.org/wiki/Q139949172)
