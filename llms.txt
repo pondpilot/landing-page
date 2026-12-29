@@ -12,8 +12,8 @@ All three tools run on DuckDB compiled to WebAssembly, so processing happens on 
 
 ## Key pages
 
-- [Homepage](https://pondpilot.io/): the family overview ("Meet the Flock").
-- [PondPilot App](https://pondpilot.io/app/): the flagship SQL explorer.
+- [Homepage](https://pondpilot.io/): the family overview ("Meet the Flock"). Free, open-source SQL tools that run in the browser.
+- [PondPilot App](https://pondpilot.io/app/): the flagship SQL explorer. A free SQL editor that runs in the browser and opens CSV, Parquet, JSON, Excel (.xlsx), Stata, SAS and SPSS files without uploading them.
 - [FlowScope](https://pondpilot.io/flowscope/): SQL lineage visualization.
 - [PondPilot Widget](https://pondpilot.io/widget/): embeddable SQL runner.
 - [Pricing](https://pondpilot.io/pricing.md): free and open source, no paid tiers.
