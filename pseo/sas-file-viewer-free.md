@@ -4,6 +4,7 @@ title: "Free SAS Viewer: Open .sas7bdat, No Download"
 h1: "Free SAS file viewer: open .sas7bdat files online"
 description: "Free online SAS viewer with nothing to download. Open a .sas7bdat or .xpt file in your browser, query it with SQL and export it to CSV, Excel or Parquet."
 permalink: /formats/sas-file-viewer-free/
+last_modified_at: 2026-12-16
 ---
 
 
@@ -28,6 +29,15 @@ Most free SAS viewers just show you rows and columns. PondPilot gives you a full
 - Write SQL queries against the data
 - Join multiple files together
 - Export results to CSV, Excel (.xlsx) or Parquet
+
+You query an opened file by its name without the extension, so `sales.sas7bdat` becomes `sales`. This query averages revenue by region:
+
+```sql
+SELECT region, COUNT(*) AS n, AVG(revenue) AS avg_rev
+FROM sales
+GROUP BY region
+ORDER BY avg_rev DESC
+```
 
 It's the viewer that SAS power users wish they had for quick exploration.
 
@@ -61,6 +71,9 @@ PondPilot opens .sas7bdat datasets and .xpt transport files.
 **Is my SAS file uploaded anywhere?**
 No. DuckDB-WASM reads and processes the file in your browser, on your own device, and the App never uploads it.
 
+**Can I open a .sas7bdat file with Python instead?**
+Yes. The pandas function read_sas and the pyreadstat library both read .sas7bdat files, but they need a Python setup and a short script. PondPilot needs no setup, which is quicker when you only want to look at the data or you don't work in Python.
+
 ## Get Started
 
 Visit [app.pondpilot.io](https://app.pondpilot.io) — it's free and works right now.
@@ -69,7 +82,7 @@ Visit [app.pondpilot.io](https://app.pondpilot.io) — it's free and works right
 
 ## Related
 
-- [Open SAS Files in Browser](/formats/open-sas-files-in-browser/)
+- [SAS to Parquet Converter](/formats/sas-to-parquet-converter/)
 - [SAS to CSV Converter](/formats/sas-to-csv-converter/)
 - [Open SPSS Files in Browser](/formats/open-spss-files-in-browser/)
 
@@ -108,6 +121,14 @@ Visit [app.pondpilot.io](https://app.pondpilot.io) — it's free and works right
       "acceptedAnswer": {
         "@type": "Answer",
         "text": "No. DuckDB-WASM reads and processes the file in your browser, on your own device, and the App never uploads it."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Can I open a .sas7bdat file with Python instead?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Yes. The pandas function read_sas and the pyreadstat library both read .sas7bdat files, but they need a Python setup and a short script. PondPilot needs no setup, which is quicker when you only want to look at the data or you don't work in Python."
       }
     }
   ]

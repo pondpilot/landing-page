@@ -49,6 +49,6 @@ Open [app.pondpilot.io](https://app.pondpilot.io) and convert your first SAS fil
 
 ## Related
 
-- [Open SAS Files in Browser](/formats/open-sas-files-in-browser/)
+- [Free SAS File Viewer](/formats/sas-file-viewer-free/)
 - [SAS to Parquet Converter](/formats/sas-to-parquet-converter/)
 - [Data Format Converter](/formats/data-format-converter-browser/)

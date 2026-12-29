@@ -4,6 +4,7 @@ title: "Convert Stata .dta to CSV Online — Free, No License"
 h1: "Convert Stata .dta to CSV Online — Free, No License"
 description: "Convert Stata .dta files to CSV or Excel (.xlsx) in the browser. No Stata license needed. The file stays on your machine. Free, powered by DuckDB-WASM."
 permalink: /formats/stata-to-csv-converter/
+last_modified_at: 2026-12-16
 ---
 
 
@@ -53,6 +54,12 @@ No. DuckDB-WASM reads and processes the file in your browser, on your own device
 **Can I convert only part of the file?**
 Yes. Write a SQL query that selects the rows and columns you need, and export the result of that query.
 
+**Which Stata versions can PondPilot open?**
+PondPilot reads .dta formats 104 to 119. Stata 14 to 19 save most datasets in format 118 and switch to 119 above 32,767 variables, so their files open, and so do files from Stata 8 to 13. The one gap is a dataset with alias variables: Stata 18 and 19 save those in formats 120 and 121, which PondPilot can't read.
+
+**Can I just open a .dta file without converting it?**
+Yes. Open the file at app.pondpilot.io to browse its columns and rows, and query it with SQL if you need to. Exporting is a separate step, so you can stop at viewing.
+
 ## Get Started
 
 Open [app.pondpilot.io](https://app.pondpilot.io) and convert your Stata file in seconds.
@@ -61,8 +68,7 @@ Open [app.pondpilot.io](https://app.pondpilot.io) and convert your Stata file in
 
 ## Related
 
-- [Open Stata Files in Browser](/formats/open-stata-files-in-browser/)
-- [Open SAS Files in Browser](/formats/open-sas-files-in-browser/)
+- [Free SAS File Viewer](/formats/sas-file-viewer-free/)
 - [Data Format Converter](/formats/data-format-converter-browser/)
 
 <script type="application/ld+json">
@@ -100,6 +106,22 @@ Open [app.pondpilot.io](https://app.pondpilot.io) and convert your Stata file in
       "acceptedAnswer": {
         "@type": "Answer",
         "text": "Yes. Write a SQL query that selects the rows and columns you need, and export the result of that query."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Which Stata versions can PondPilot open?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "PondPilot reads .dta formats 104 to 119. Stata 14 to 19 save most datasets in format 118 and switch to 119 above 32,767 variables, so their files open, and so do files from Stata 8 to 13. The one gap is a dataset with alias variables: Stata 18 and 19 save those in formats 120 and 121, which PondPilot can't read."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Can I just open a .dta file without converting it?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Yes. Open the file at app.pondpilot.io to browse its columns and rows, and query it with SQL if you need to. Exporting is a separate step, so you can stop at viewing."
       }
     }
   ]

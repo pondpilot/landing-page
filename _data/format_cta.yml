@@ -10,15 +10,11 @@
 # rejects their file.
 /formats/stata-to-csv-converter/:
   ext: .dta
-/formats/open-stata-files-in-browser/:
-  ext: .dta
 /formats/open-spss-files-in-browser/:
   ext: .sav
 /formats/spss-to-csv-converter/:
   ext: .sav
 /formats/sas-file-viewer-free/:
-  ext: .sas7bdat
-/formats/open-sas-files-in-browser/:
   ext: .sas7bdat
 /formats/sas-to-csv-converter/:
   ext: .sas7bdat
