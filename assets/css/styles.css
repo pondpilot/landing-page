@@ -52,7 +52,7 @@
 
     /* Typography */
     --font-display: 'Satoshi', -apple-system, BlinkMacSystemFont, sans-serif;
-    --font-body: 'General Sans', -apple-system, BlinkMacSystemFont, sans-serif;
+    --font-body: 'General Sans', 'General Sans Fallback', -apple-system, BlinkMacSystemFont, sans-serif;
     --font-mono: 'JetBrains Mono', 'Consolas', 'Monaco', monospace;
 
     /* Shadows */

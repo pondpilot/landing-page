@@ -2,6 +2,10 @@
 /* Critical CSS - inlined for first paint performance */
 /* Source: assets/css/styles.css - extract only above-the-fold styles */
 
+/* Arial scaled to General Sans metrics (width and ascent/descent measured in Chrome).
+   Text first paints in this face, so lines barely move when General Sans swaps in. */
+@font-face { font-family: 'General Sans Fallback'; src: local('Arial'), local('ArialMT'); size-adjust: 91.21%; ascent-override: 98.67%; descent-override: 27.41%; line-gap-override: 0%; }
+
 :root {
     --primary: #2563EB;
     --primary-dark: #1D4ED8;
@@ -44,7 +48,7 @@
     --space-24: 6rem;
     --space-32: 8rem;
     --font-display: 'Satoshi', -apple-system, BlinkMacSystemFont, sans-serif;
-    --font-body: 'General Sans', -apple-system, BlinkMacSystemFont, sans-serif;
+    --font-body: 'General Sans', 'General Sans Fallback', -apple-system, BlinkMacSystemFont, sans-serif;
     --font-mono: 'JetBrains Mono', 'Consolas', 'Monaco', monospace;
     --shadow-sm: 0 1px 2px rgba(15, 23, 42, 0.05);
     --shadow-md: 0 4px 6px -1px rgba(15, 23, 42, 0.08), 0 2px 4px -2px rgba(15, 23, 42, 0.04);
