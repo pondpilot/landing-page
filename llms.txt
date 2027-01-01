@@ -7,6 +7,7 @@ All three tools run on DuckDB compiled to WebAssembly, so processing happens on 
 ## Products
 
 - [PondPilot App](https://app.pondpilot.io): In-browser SQL editor powered by DuckDB-WASM. Query CSV, Parquet, JSON, XLSX, DuckDB, Stata (.dta), SAS (.sas7bdat/.xpt), and SPSS (.sav) files directly from your machine, read-only, with an AI SQL assistant, charts, and data comparison. Opens instantly, no signup; installable as an offline PWA or self-hostable via Docker. License: AGPL-3.0.
+- [PondPilot Desktop](https://pondpilot.io/download/): The same SQL explorer as a native app for macOS (Apple Silicon) and Linux (x86-64), currently a preview. Runs DuckDB on all processor cores, connects read-only to Postgres, MySQL, SQL Server, Snowflake, Databricks and BigQuery, and lets AI agents work in the open app through the Model Context Protocol (`pondpilot mcp`). No accounts, no telemetry. License: AGPL-3.0.
 - [FlowScope](https://flowscope.pondpilot.io): Privacy-first SQL lineage engine that runs in the browser (Rust compiled to WebAssembly). Draws column-level lineage across tables, CTEs, and columns; multi-dialect (PostgreSQL, Snowflake, BigQuery, DuckDB, dbt); 72 lint rules with auto-fix; CLI for CI; "Librarian" AI chat over your lineage. License: Apache-2.0.
 - [PondPilot Widget](https://widget.pondpilot.io): Embeddable, interactive SQL snippets powered by DuckDB-WASM. Turns static SQL code blocks in docs and blog posts into runnable, editable snippets in about 22KB, with zero backend. License: MIT.
 
@@ -14,6 +15,7 @@ All three tools run on DuckDB compiled to WebAssembly, so processing happens on 
 
 - [Homepage](https://pondpilot.io/): the family overview ("Meet the Flock").
 - [PondPilot App](https://pondpilot.io/app/): the flagship SQL explorer.
+- [Download PondPilot Desktop](https://pondpilot.io/download/): the native app for macOS and Linux.
 - [FlowScope](https://pondpilot.io/flowscope/): SQL lineage visualization.
 - [PondPilot Widget](https://pondpilot.io/widget/): embeddable SQL runner.
 - [Pricing](https://pondpilot.io/pricing.md): free and open source, no paid tiers.

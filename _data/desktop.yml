@@ -1,0 +1,6 @@
+# The desktop app on /download/. The files are on GitHub: after a release there, set the
+# version here. The names of the files follow from it. Sizes are rounded.
+version: "0.1.0"
+base: "https://github.com/pondpilot/pondpilot/releases/download"
+macos_size: "42 MB"
+linux_size: "52 MB"
