@@ -1,0 +1,143 @@
+---
+layout: default
+title: Download PondPilot for macOS and Linux
+description: PondPilot as a native desktop app, with DuckDB on all processor cores. Join local files with Postgres, MySQL, SQL Server, Snowflake, Databricks and BigQuery. Free and open source.
+product: desktop
+image: /assets/images/desktop-chart.webp
+---
+{%- assign app = site.data.desktop %}
+{%- assign files = app.base | append: "/desktop-v" | append: app.version %}
+{%- assign macos = files | append: "/PondPilot-" | append: app.version | append: "-macos-arm64.dmg" %}
+{%- assign linux = files | append: "/PondPilot-" | append: app.version | append: "-linux-x86_64.tar.gz" %}
+{%- assign release = "https://github.com/pondpilot/pondpilot/releases/tag/desktop-v" | append: app.version %}
+
+<section class="hero download-hero">
+  <div class="container">
+    <div class="hero-content">
+      <h1>PondPilot for your desktop</h1>
+      <p>
+        The SQL explorer as a native app. DuckDB uses your whole computer, and
+        your files join with the databases you work with.
+      </p>
+      <div class="hero-buttons" data-download-buttons>
+        <a href="{{ macos }}" class="btn primary" data-os="macos"><i class="fab fa-apple" aria-hidden="true"></i> Download for macOS</a>
+        <a href="{{ linux }}" class="btn secondary" data-os="linux"><i class="fab fa-linux" aria-hidden="true"></i> Download for Linux</a>
+      </div>
+      <p class="hero-note">
+        Version {{ app.version }}, a preview. Free and open source, no signup.<br />
+        macOS 15 on Apple Silicon ({{ app.macos_size }}) or Linux x86-64 ({{ app.linux_size }}).
+      </p>
+    </div>
+    <div class="hero-image">
+      <div class="browser-mockup">
+        <div class="browser-dots" aria-hidden="true">
+          <span></span>
+          <span></span>
+          <span></span>
+        </div>
+        <img
+          src="/assets/images/desktop-chart.webp"
+          alt="PondPilot on the desktop: a SQL query on a sales file, with its result as a bar chart by month and region"
+          class="download-screenshot"
+          width="1440"
+          height="900"
+          fetchpriority="high"
+        />
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="desktop-features" class="features">
+  <div class="container">
+    <div class="section-header">
+      <div class="section-badge">Desktop</div>
+      <h2>More than a browser tab</h2>
+      <p class="section-subtitle">The SQL explorer you know, with more room to work</p>
+    </div>
+    <div class="feature-grid">
+      <div class="feature-card">
+        <div class="feature-icon duckdb"><i class="fas fa-bolt" aria-hidden="true"></i></div>
+        <h3>Your whole computer</h3>
+        <p>Queries run on all processor cores. Joins that don't fit in memory move to disk.</p>
+      </div>
+      <div class="feature-card">
+        <div class="feature-icon persist"><i class="fas fa-database" aria-hidden="true"></i></div>
+        <h3>Your databases</h3>
+        <p>Query Postgres, MySQL, SQL Server, Snowflake, Databricks and BigQuery next to your files. These connections are read-only.</p>
+      </div>
+      <div class="feature-card">
+        <div class="feature-icon sync"><i class="fas fa-robot" aria-hidden="true"></i></div>
+        <h3>Your AI agent</h3>
+        <p>Claude Code, Codex and other agents can write and run queries in the open app. You see what they do.</p>
+      </div>
+      <div class="feature-card">
+        <div class="feature-icon readonly"><i class="fas fa-folder-open" aria-hidden="true"></i></div>
+        <h3>Files where they are</h3>
+        <p>Open CSV, Parquet, JSON, Excel, DuckDB, SQLite, SAS, SPSS and Stata files in place. Nothing gets copied.</p>
+      </div>
+      <div class="feature-card">
+        <div class="feature-icon pwa"><i class="fas fa-key" aria-hidden="true"></i></div>
+        <h3>Passwords in your keychain</h3>
+        <p>Save the login of a connection in the macOS Keychain or the keyring of your Linux desktop, or not at all.</p>
+      </div>
+      <div class="feature-card">
+        <div class="feature-icon privacy"><i class="fas fa-shield-alt" aria-hidden="true"></i></div>
+        <h3>No accounts, no telemetry</h3>
+        <p>The app only goes online for what you ask for: your connections, and the extensions they need.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="install" class="get-started">
+  <div class="container">
+    <h2>Install</h2>
+    <div class="start-options">
+      <div class="start-option">
+        <h3>macOS</h3>
+        <ol>
+          <li>Open the downloaded <code>.dmg</code></li>
+          <li>Drag PondPilot to Applications</li>
+          <li>Start it from there</li>
+        </ol>
+        <p>Needs macOS 15 or newer and a Mac with Apple Silicon. Apple has checked and notarized the app.</p>
+        <a href="{{ macos }}" class="btn primary">Download for macOS</a>
+      </div>
+      <div class="start-option">
+        <h3>Linux</h3>
+        <div class="code-block">
+          <div class="code-container">
+            <pre><code>tar xzf PondPilot-{{ app.version }}-linux-x86_64.tar.gz
+./pondpilot-{{ app.version }}-linux-x86_64/install.sh</code></pre>
+          </div>
+        </div>
+        <p>Installs for your user, without root. Needs x86-64, glibc 2.38 or newer, such as Ubuntu 24.04 or Debian 13, and a Vulkan driver.</p>
+        <a href="{{ linux }}" class="btn primary">Download for Linux</a>
+      </div>
+    </div>
+    <div class="download-notes">
+      <h3>Good to know</h3>
+      <ul>
+        <li>This is a preview. Please <a href="https://github.com/pondpilot/pondpilot/issues">tell us</a> what does not work.</li>
+        <li>There is no version for Windows or Intel Macs yet. The <a href="https://app.pondpilot.io">web app</a> runs there in Chrome and Edge.</li>
+        <li>The app does not update itself. Install a newer version over the old one. Your scripts and data stay.</li>
+        <li>The desktop and the web app do not share data. Google Sheets and the AI assistant Polly are only in the web app.</li>
+        <li><a href="{{ files }}/SHA256SUMS">Checksums</a> and all changes are in the <a href="{{ release }}">release notes</a>.</li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<script>
+  // Puts the button for the visitor's system first. Without it, macOS comes first.
+  (function () {
+    var box = document.querySelector('[data-download-buttons]');
+    if (!/Linux|X11/.test(navigator.userAgent) || /Android/.test(navigator.userAgent)) return;
+    var linux = box.querySelector('[data-os="linux"]');
+    var macos = box.querySelector('[data-os="macos"]');
+    linux.className = 'btn primary';
+    macos.className = 'btn secondary';
+    box.insertBefore(linux, macos);
+  })();
+</script>

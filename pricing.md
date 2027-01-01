@@ -8,6 +8,7 @@ Because every tool processes data client-side in the browser, there is no server
 - Price: Free
 - License: AGPL-3.0
 - Hosted: <https://app.pondpilot.io> (opens instantly, no signup)
+- Desktop: native app for macOS and Linux, <https://pondpilot.io/download/>
 - Run it yourself: installable as a PWA (offline), or self-host with Docker (`ghcr.io/pondpilot/pondpilot`), or build from source
 - Source: <https://github.com/pondpilot/pondpilot>
 

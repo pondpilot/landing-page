@@ -55,6 +55,25 @@
   "publisher": { "@id": "https://pondpilot.io/#organization" }
 }
 </script>
+{% elsif page.product == "desktop" %}
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "SoftwareApplication",
+  "name": "PondPilot Desktop",
+  "url": "https://pondpilot.io/download/",
+  "downloadUrl": "https://pondpilot.io/download/",
+  "softwareVersion": {{ site.data.desktop.version | jsonify }},
+  "applicationCategory": "DeveloperApplication",
+  "operatingSystem": "macOS 15 or newer on Apple Silicon, Linux x86-64",
+  "description": "A native SQL explorer powered by DuckDB. Query local files on all processor cores and join them with Postgres, MySQL, SQL Server, Snowflake, Databricks and BigQuery.",
+  "offers": { "@type": "Offer", "price": "0", "priceCurrency": "USD" },
+  "isAccessibleForFree": true,
+  "license": "https://www.gnu.org/licenses/agpl-3.0.html",
+  "sameAs": ["https://github.com/pondpilot/pondpilot"],
+  "publisher": { "@id": "https://pondpilot.io/#organization" }
+}
+</script>
 {% elsif page.product == "flowscope" %}
 <script type="application/ld+json">
 {
